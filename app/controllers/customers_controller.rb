@@ -7,10 +7,7 @@ class CustomersController
   end
 
   def list
-    # get all the customers from the repository
-    customers = @customer_repository.all
-    # pass the customers to the view to display
-    @customer_view.display(customers)
+    display_customers
   end
 
   def add
@@ -22,5 +19,27 @@ class CustomersController
     customer = Customer.new(name: name, address: address)
     # ask the repository to store the instance (in the array/csv)
     @customer_repository.create(customer)
+  end
+
+  def edit
+	  display_customers
+	  index = @customer_view.ask_for('number').to_i - 1
+	  customer = @customer_repository.all[index]
+	  customer.name = @customer_view.ask_for('new name')
+	  customer.address = @customer_view.ask_for('new address')
+	  @customer_repository.update
+	end
+
+	def destroy
+	  display_customers
+	  index = @customer_view.ask_for('number').to_i - 1
+	  @customer_repository.destroy(index)
+	end
+
+  private
+
+  def display_customers
+    customers = @customer_repository.all
+    @customer_view.display(customers)
   end
 end
